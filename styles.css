@@ -1,0 +1,408 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Indian Flag Colors */
+    --saffron: #FF9933;
+    --white: #FFFFFF;
+    --green: #138808;
+    --navy-blue: #000080;
+    
+    /* Supporting Colors */
+    --light-saffron: #FFB366;
+    --dark-saffron: #E68A2E;
+    --light-green: #1FA80F;
+    --dark-green: #0F6605;
+    --light-gray: #F5F5F5;
+    --medium-gray: #E0E0E0;
+    --dark-gray: #333333;
+    --text-gray: #555555;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(180deg, var(--saffron) 0%, var(--white) 33%, var(--white) 66%, var(--green) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.container {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    max-width: 480px;
+    width: 100%;
+    border: 3px solid var(--light-gray);
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--saffron) 0%, var(--white) 50%, var(--green) 100%);
+    border-radius: 20px 20px 0 0;
+}
+
+h1 {
+    text-align: center;
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Toggle Buttons */
+.toggle-group {
+    display: flex;
+    gap: 0.75rem;
+    background: var(--light-gray);
+    padding: 0.4rem;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-gray);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.toggle-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.toggle-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.toggle-btn.active {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--dark-saffron) 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+    transform: scale(1.02);
+}
+
+.toggle-btn:hover:not(.active) {
+    background: var(--medium-gray);
+    transform: translateY(-1px);
+}
+
+.toggle-btn:active {
+    transform: scale(0.98);
+}
+
+/* Input Groups */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+label {
+    font-weight: 700;
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+input, select {
+    padding: 1rem;
+    border: 2px solid var(--medium-gray);
+    border-radius: 12px;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    background: var(--white);
+    color: var(--dark-gray);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+    transform: translateY(-1px);
+}
+
+input:hover, select:hover {
+    border-color: var(--light-saffron);
+}
+
+select {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Error Message Styling */
+.error-message {
+    display: none;
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+    animation: shake 0.3s ease;
+}
+
+.input-error {
+    border-color: #e74c3c !important;
+    background-color: #fff5f5 !important;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Calculate Button */
+.calculate-btn {
+    padding: 1.125rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--green) 0%, var(--dark-green) 100%);
+    color: var(--white);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.calculate-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.calculate-btn:hover::before {
+    left: 100%;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(19, 136, 8, 0.3);
+}
+
+.calculate-btn:active {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Results Section */
+.result {
+    background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+    padding: 1.75rem;
+    border-radius: 15px;
+    margin-top: 0.5rem;
+    border: 2px solid var(--medium-gray);
+    box-shadow: var(--shadow-sm);
+}
+
+.result h3 {
+    color: var(--dark-gray);
+    margin-bottom: 1.25rem;
+    font-size: 1.3rem;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--medium-gray);
+    transition: background 0.2s ease;
+}
+
+.result-row:hover {
+    background: rgba(255, 153, 51, 0.05);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    border-radius: 8px;
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-row.total {
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--saffron);
+    border-bottom: none;
+    background: linear-gradient(90deg, rgba(255, 153, 51, 0.08), rgba(19, 136, 8, 0.08));
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    border-radius: 8px;
+}
+
+.result-label {
+    color: var(--text-gray);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.result-value {
+    color: var(--dark-gray);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+
+.result-row.total .result-label {
+    color: var(--green);
+}
+
+.result-row.total .result-value {
+    color: var(--green);
+    font-size: 1.5rem;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .container {
+        padding: 1.75rem;
+    }
+    
+    h1 {
+        font-size: 1.65rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .calculator {
+        gap: 1.25rem;
+    }
+    
+    .toggle-btn {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    
+    input, select {
+        padding: 0.875rem;
+        font-size: 1rem;
+    }
+    
+    .calculate-btn {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    .result {
+        padding: 1.5rem;
+    }
+    
+    .result h3 {
+        font-size: 1.15rem;
+    }
+    
+    .result-label {
+        font-size: 0.9rem;
+    }
+    
+    .result-value {
+        font-size: 1rem;
+    }
+    
+    .result-row.total .result-value {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 1.25rem;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+    .toggle-btn {
+        font-size: 0.85rem;
+        padding: 0.65rem;
+    }
+}

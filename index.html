@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian GST Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>GST Calculator</h1>
+        <div class="calculator">
+            <!-- Toggle Buttons -->
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="addGstToggle">Add GST</button>
+                <button class="toggle-btn" id="removeGstToggle">Remove GST</button>
+            </div>
+
+            <!-- Amount Input -->
+            <div class="input-group">
+                <label for="amount">Amount:</label>
+                <input type="text" id="amount" placeholder="₹ Enter amount" inputmode="decimal">
+                <span class="error-message" id="errorMessage"></span>
+            </div>
+
+            <!-- GST Rate Dropdown -->
+            <div class="input-group">
+                <label for="gstRate">GST Rate:</label>
+                <select id="gstRate">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calculate-btn" id="calculateBtn">Calculate</button>
+
+            <!-- Results Section -->
+            <div id="result" class="result">
+                <h3>Results</h3>
+                <div class="result-row">
+                    <span class="result-label">Base Amount:</span>
+                    <span class="result-value" id="baseAmount">₹0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">GST Amount:</span>
+                    <span class="result-value" id="gstAmount">₹0.00</span>
+                </div>
+                <div class="result-row total">
+                    <span class="result-label">Total Amount:</span>
+                    <span class="result-value" id="totalAmount">₹0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
