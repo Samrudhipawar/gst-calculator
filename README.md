@@ -1,4 +1,4 @@
-# 🇮🇳 Indian GST Calculator
+# Indian GST Calculator
 
 A modern, professional web-based GST (Goods and Services Tax) calculator designed specifically for Indian businesses and individuals. Calculate GST amounts instantly with an intuitive interface featuring Indian color themes and number formatting.
 
